@@ -1,0 +1,3 @@
+{{ with .Params.images }}
+  <img class="paper-figure" src="{{ index . 0 | relURL }}" alt="" loading="lazy">
+{{ end }}

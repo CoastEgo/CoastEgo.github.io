@@ -1,64 +1,45 @@
-{{ define "title" }}{{ .Site.Title }}{{ end }}
-
 {{ define "main" }}
-  {{ $works := first 3 ((where site.RegularPages "Section" "works").ByDate.Reverse) }}
-
-  <div class="page-shell home-layout">
-    <section class="home-layout__intro">
-      <div class="portrait-card" aria-label="Portrait">
-        <div class="portrait-card__frame">
-          <img src="{{ "images/portrait.jpg" | relURL }}" alt="Portrait of Haibin Ren">
-        </div>
+  {{ $works := where site.RegularPages "Section" "works" }}
+  <section class="intro">
+    <div class="bio">
+      <h1>{{ .Title }} <span lang="zh-Hans">任海滨</span></h1>
+      <p class="role">Ph.D. student in Astronomy<span>Tsinghua University</span></p>
+      {{ .Content }}
+      <div class="profiles">
+        <a href="mailto:{{ site.Params.email }}">{{ partial "icon.html" "mail" }} Email</a>
+        <a href="{{ site.Params.github }}">{{ partial "icon.html" "github" }} GitHub</a>
+        <a href="{{ site.Params.orcid }}">{{ partial "icon.html" "orcid" }} ORCID</a>
       </div>
-
-      <div class="home-intro-details">
-        <div class="home-summary page-prose">
-          <p class="section-label">Profile</p>
-          {{ .Content }}
-        </div>
-
-        <section class="info-card info-card--focus">
-          <p class="section-label">Research areas</p>
-          <p class="focus-intro">
-            I work at the intersection of astrophysical modeling, inference, and scientific software.
-          </p>
-          <ul class="focus-tags">
-            <li>Microlensing</li>
-            <li>Binary-lens modeling</li>
-            <li>Statistical inference</li>
-            <li>Differentiable programming</li>
-            <li>Research software</li>
-            <li>Machine learning</li>
-          </ul>
-        </section>
-      </div>
-    </section>
-
-    <section class="home-section">
-      <div class="section-heading">
-        <p class="section-label">Selected research</p>
-        <h2>Highlighted work</h2>
-        <p>Methods, software, and results that are central to my current research.</p>
-      </div>
-
-      <div class="feature-list">
-        {{ range $works }}
-          {{ $page := . }}
-          <article class="feature-card">
-            {{ with .Params.featured_image }}
-              <a class="feature-card__media" href="{{ $page.RelPermalink }}">
-                <img src="{{ . | relURL }}" alt="{{ $page.Title }}">
-              </a>
-            {{ end }}
-            <div class="feature-card__body">
-              <p class="section-label">{{ .Date.Format "January 2006" }}</p>
-              <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-              <p>{{ .Summary | default .Description | plainify }}</p>
-              <a class="feature-card__link" href="{{ .RelPermalink }}">Read more</a>
-            </div>
-          </article>
-        {{ end }}
-      </div>
-    </section>
-  </div>
+    </div>
+    <div class="portrait">
+      {{ partial "orbit.html" . }}
+      <img src="/images/portrait.jpg" alt="Haibin Ren" width="960" height="1200">
+    </div>
+  </section>
+  <section class="selection">
+    <div class="heading">
+      <h2>Selected research</h2>
+      <a href="/works/">All research {{ partial "icon.html" "arrow" }}</a>
+    </div>
+    <div class="projects">
+      {{ range first 3 (sort (where $works "Params.featured" "gt" 0) "Params.featured") }}
+        <article class="project">
+          <a class="project-link" href="{{ .RelPermalink }}">
+            {{ partial "art.html" . }}
+            <h3>{{ .Params.short_title }} {{ partial "icon.html" "arrow" }}</h3>
+          </a>
+          <p class="topic">{{ .Params.topic }}</p>
+          <p>{{ .Description }}</p>
+          {{ partial "resources.html" (dict "page" . "compact" true) }}
+        </article>
+      {{ end }}
+    </div>
+  </section>
+  <section class="selection">
+    <div class="heading">
+      <h2>Recent publications</h2>
+      <a href="/publications/">All publications {{ partial "icon.html" "arrow" }}</a>
+    </div>
+    {{ partial "publications.html" (first 3 (where $works "Params.paper_title" "ne" nil).ByDate.Reverse) }}
+  </section>
 {{ end }}

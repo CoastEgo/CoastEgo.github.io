@@ -1,0 +1,15 @@
+{{ range . }}
+  <article class="publication">
+    <div class="meta">{{ .Date.Year }}{{ with .Params.journal }} &middot; {{ . }}{{ end }}</div>
+    <div>
+      <a class="paper-title" href="{{ .RelPermalink }}">{{ .Params.paper_title }}</a>
+      <p>{{ .Params.authors }}</p>
+    </div>
+    {{ if or .Params.paper_url .Params.arxiv }}
+      <div class="links">
+        {{ with .Params.paper_url }}<a href="{{ . }}">DOI {{ partial "icon.html" "external" }}</a>{{ end }}
+        {{ with .Params.arxiv }}<a href="https://arxiv.org/abs/{{ . }}">arXiv {{ partial "icon.html" "external" }}</a>{{ end }}
+      </div>
+    {{ end }}
+  </article>
+{{ end }}

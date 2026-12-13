@@ -1,14 +1,7 @@
 ---
-title: "Haibin Ren"
-description: "Ph.D. student in astronomy at Tsinghua University"
-theme_version: '2.12.2'
-featured_image: '/images/banner.jpg'
-featured_image_caption: 'Background image credit: ESA/Hubble'
-
+title: Haibin Ren
+description: "Haibin Ren, Ph.D. student in astronomy at Tsinghua University. Gravitational microlensing, differentiable modeling and statistical inference."
+images: ["/images/portrait.jpg"]
 ---
 
-I am Haibin Ren (任海滨), a Ph.D. student working with Wei Zhu in the Department of Astronomy at Tsinghua University. Before that, I received my B.S. in physics from Beihang University in 2023.
-
-My research centers on gravitational microlensing, computational methods, and statistical inference for astrophysical data. More broadly, I am interested in machine learning for astronomy and in building research software that is both scientifically reliable and practically useful.
-
-This website collects selected research projects, software, and short academic notes related to my work.
+I study **gravitational microlensing** with Wei Zhu. My research combines differentiable programming, statistical inference, and machine learning to model complex microlensing events and explore their degeneracies.

@@ -1,0 +1,14 @@
+{{ $compact := .compact }}
+{{ with .page }}
+<div class="links">
+  {{ with .Params.paper_url }}<a href="{{ . }}">Paper {{ partial "icon.html" "external" }}</a>{{ end }}
+  {{ with .Params.code_url }}<a href="{{ . }}">Code {{ partial "icon.html" "external" }}</a>{{ end }}
+  {{ with .Params.docs_url }}<a href="{{ . }}">Docs {{ partial "icon.html" "external" }}</a>{{ end }}
+  {{ if or (not $compact) (not .Params.docs_url) (not .Params.paper_url) }}
+    {{ with .Params.arxiv }}<a href="https://arxiv.org/abs/{{ . }}">arXiv {{ partial "icon.html" "external" }}</a>{{ end }}
+  {{ end }}
+  {{ if not $compact }}
+    {{ with .Params.slides_url }}<a href="{{ . }}">Slides {{ partial "icon.html" "external" }}</a>{{ end }}
+  {{ end }}
+</div>
+{{ end }}

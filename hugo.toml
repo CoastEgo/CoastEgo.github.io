@@ -1,69 +1,20 @@
-title = "Haibin Ren - Personal Website"
-baseURL = "https://gohugo-theme-ananke.pages.dev"
+title = "Haibin Ren"
+baseURL = "https://haibinren.com/"
 languageCode = "en-us"
-theme = ["github.com/theNewDynamic/gohugo-theme-ananke/v2"]
-resourceDir = "../resources"
-
-
-DefaultContentLanguage = "en"
-SectionPagesMenu = "main"
-pagination.pagerSize = 3                  # this is set low for demonstrating with dummy content. Set to a higher number
-# googleAnalytics = ""
 enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
 
+[markup.highlight]
+noClasses = false
 
-# [languages]
-# [languages.en]
-# title = "Haibin Ren"
-# contentDir = "content"
-# languageDirection = 'rtl' for Right-To-Left languages
-
-
-[sitemap]
-changefreq = "monthly"
-priority = 0.5
-filename = "sitemap.xml"
-
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.extensions]
-      [markup.goldmark.extensions.passthrough]
-        enable = true
-        [markup.goldmark.extensions.passthrough.delimiters]
-          block = [['\[', '\]'], ['$$', '$$']]
-          inline = [['\(', '\)'], ['$', '$']]
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)'], ['$', '$']]
 
 [params]
-math = true
-text_color = ""
-author = ""
-favicon = "/favicon.svg"
-site_logo = ""
-description = ""
-# choose a background color from any on this page: https://tachyons.io/docs/themes/skins/ and preface it with "bg-"
-background_color_class = "bg-gray"
-recent_posts_number = 3
-
-featured_image_class = "cover bg-top"
-cover_dimming_class = "bg-black-20"
-summary_dimming_class = "bg-black-80"
-
-[params.ananke.social.share]
-networks = [
-  "twitter",
-]
-
-[params.ananke.social.email]
+author = "Haibin Ren"
 email = "rhb23@mails.tsinghua.edu.cn"
-
-[params.ananke.social.follow]
-networks = [
-  "github"
-]
-
-[params.ananke.social.github]
-# url = "https://github.com/CoastEgo"
-username = "CoastEgo"
-
-[params.social]
+github = "https://github.com/CoastEgo/"
 orcid = "https://orcid.org/0009-0000-7721-6342"

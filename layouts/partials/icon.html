@@ -1,0 +1,18 @@
+<svg aria-hidden="true" class="icon {{ . }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  {{ if eq . "moon" }}
+    <path d="M20.8 14.5A9 9 0 1 1 9.5 3.2a8 8 0 0 0 11.3 11.3Z"/>
+  {{ else if eq . "sun" }}
+    <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+  {{ else if eq . "mail" }}
+    <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+  {{ else if eq . "github" }}
+    <path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 0 0-3.63 22.42c.58.11.79-.25.79-.56v-2.18c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.53-2.54-.29-5.22-1.27-5.22-5.63 0-1.24.44-2.25 1.18-3.05-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.16 1.17a10.8 10.8 0 0 1 5.76 0c2.2-1.48 3.16-1.17 3.16-1.17.62 1.58.23 2.74.11 3.03a4.4 4.4 0 0 1 1.18 3.05c0 4.37-2.68 5.33-5.24 5.62.42.35.78 1.05.78 2.13v3.16c0 .31.2.68.79.56A11.5 11.5 0 0 0 12 .5Z"/>
+  {{ else if eq . "orcid" }}
+    <circle cx="12" cy="12" r="11.5" fill="currentColor" stroke="none"/>
+    <path stroke="var(--paper)" d="M7.4 10v7m0-10v.1M11 8.5v8.4h2.5a4.2 4.2 0 0 0 0-8.4Z"/>
+  {{ else if eq . "arrow" }}
+    <path d="M3 12h17m-7-7 7 7-7 7"/>
+  {{ else }}
+    <path d="M5 19 19 5M6 5h13v13"/>
+  {{ end }}
+</svg>

@@ -1,7 +1,7 @@
 ---
 title: "Blogs"
 date: 2024-12-11
-draft: false
+draft: true
 description: "Short notes, updates, and technical writing."
 
 ---

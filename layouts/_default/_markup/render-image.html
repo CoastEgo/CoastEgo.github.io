@@ -1,0 +1,3 @@
+{{ if eq .Page.Section "works" }}<a href="{{ .Destination }}" title="Open full-size figure">{{ end }}
+<img src="{{ .Destination }}" alt="{{ .PlainText }}" loading="lazy">
+{{ if eq .Page.Section "works" }}</a>{{ end }}
